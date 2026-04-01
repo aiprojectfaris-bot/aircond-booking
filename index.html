@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aircond Service Booking</title>
+  <style>
+    body { font-family: Arial; background:#f4f4f4; margin:0; }
+    .container { max-width:600px; margin:40px auto; background:white; padding:20px; border-radius:10px; }
+    h1 { text-align:center; }
+    label { display:block; margin-top:10px; }
+    input, select, button { width:100%; padding:10px; margin-top:5px; }
+    button { background:#007bff; color:white; border:none; cursor:pointer; }
+    button:hover { background:#0056b3; }
+    .success { margin-top:15px; color:green; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Book Aircond Service</h1>
+
+  <form id="bookingForm">
+    <label>Service Type</label>
+    <select required>
+      <option value="">Select Service</option>
+      <option>Cleaning</option>
+      <option>Repair</option>
+      <option>Installation</option>
+    </select>
+
+    <label>Date</label>
+    <input type="date" required>
+
+    <label>Time</label>
+    <input type="time" required>
+
+    <label>Name</label>
+    <input type="text" required>
+
+    <label>Phone</label>
+    <input type="tel" required>
+
+    <label>Address</label>
+    <input type="text" required>
+
+    <button type="submit">Confirm Booking</button>
+  </form>
+
+  <div class="success" id="message"></div>
+</div>
+
+<script>
+  document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    document.getElementById("message").innerText = "Booking berjaya! Kami akan hubungi anda.";
+  });
+</script>
+
+</body>
+</html>
